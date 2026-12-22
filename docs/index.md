@@ -12,10 +12,9 @@ Web Portal is a all-in-one web dashboard, providing many widgets to build a pers
 <https://youtu.be/a8IM_RD8MK0>
 
 ## State Of Project
-I currently find it feature complete and do not find myself needing any more features. I will still perform bug fixes and security patches when required.
+This project is in maintenance-only mode. I am building a new version, that will have isolated plugin support and will use .net with asp.net.
 
-### Can I still suggest a feature?
-Of course! However, I may not implement it. But I will accept contributions.
+Expect bug-fixes and security patches when required. At least until the release of the new project.
 
 ## Features
 - Minimal use of JavaScript, to provide a lightning fast experience

@@ -13,10 +13,9 @@ Web Portal is a all-in-one web dashboard, providing many widgets to build a pers
 [![web-portal showcase image, showing dark and light themes](docs/assets/showcase-nbi.webp)](docs/assets/showcase-nbi.webp)
 
 ## State Of Project
-I currently find it feature complete. I will still perform bug fixes and security patches when required as I use this project myself.
+This project is in maintenance-only mode. I am building a new version, that will have isolated plugin support and will use .net with asp.net.
 
-### Can I still suggest a feature?
-Of course! However, I may not implement it. But I will accept contributions.
+Expect bug-fixes and security patches when required. At least until the release of the new project.
 
 ## Features
 - Minimal use of JavaScript, to provide a lightning fast experience
