@@ -64,7 +64,7 @@ While this is not the recommended method, it is possible and perfectly fine to r
 
 ```bash
 #!/usr/bin/env bash
-export WEB_PORTAL_VERSION=2.6.0
+export WEB_PORTAL_VERSION=2.6.1
 #
 # Setup Environment
 #

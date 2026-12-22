@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.1] - 2026-12-22
+### Changed
+- Use bugfix version in container image label
+### Fixed
+- GHSA-xx5r-xh9v-qhxv; Unauthenticated admin search-engine edit via missing auth decorator
+
 ## [2.6.0] - 2026-10-27
 ### Added
 - #155; SSO Integration with Forward Auth
