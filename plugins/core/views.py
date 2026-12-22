@@ -140,6 +140,7 @@ async def post_engines_new():
 
 
 @blueprint.post("/engines/<int:engine_id>/edit")
+@login_admin_required
 async def post_engines_edit(engine_id: int):
     engine = await models.SearchEngine.get(id=engine_id)
 
