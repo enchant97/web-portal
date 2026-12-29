@@ -15,7 +15,9 @@ Web Portal is a all-in-one web dashboard, providing many widgets to build a pers
 ## State Of Project
 This project is in maintenance-only mode. I am building a new version, that will have isolated plugin support and will use .net with asp.net.
 
-Expect bug-fixes and security patches when required. At least until the release of the new project.
+Expect bug-fixes and security patches when required. At least until the stable release of the new project.
+
+The new project is called [Hasty Dash](https://github.com/enchant97/HastyDash)
 
 ## Features
 - Minimal use of JavaScript, to provide a lightning fast experience

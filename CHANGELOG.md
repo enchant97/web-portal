@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.2] - 2026-12-29
+### Fixed
+- GHSA-fxgv-65pp-crpj; Open redirect via back_to parameter in redirect_using_back_to decorator
+- GHSA-7rhx-vqc9-vgxg; State changes are performed over HTTP GET with no CSRF handling
+
 ## [2.6.1] - 2026-12-22
 ### Changed
 - Use bugfix version in container image label
