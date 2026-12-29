@@ -24,8 +24,10 @@
         {% if config.ALLOW_BACKGROUND_IMAGE_UPLOAD %}
         <a class="icon-bnt" href="{{ url_for('.get_set_background_image') }}" data-testid="setbackground_jmbb">{{ macros.feather_img('image') }} Set Background Image</a>
         {% endif %}
-        <a class="icon-bnt" href="{{ url_for('.get_restore_defaults') }}" data-testid="restoredash_kzxz">{{ macros.feather_img('refresh-cw') }} Restore
-            To Defaults</a>
+        <form action="{{ url_for('.post_restore_defaults') }}" method="post">
+          <button class="icon-bnt" type="submit" data-testid="restoredash_kzxz">{{ macros.feather_img('refresh-cw') }} Restore
+            To Defaults</button>
+        </form>
         {% else %}
         <a class="icon-bnt" href="{{ url_for('.get_edit_dashboard') }}" data-testid="createdash_kmaa">{{ macros.feather_img('grid') }} Create
             Custom</a>

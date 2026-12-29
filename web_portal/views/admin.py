@@ -25,9 +25,9 @@ async def get_index():
     return await render_template("admin/index.jinja")
 
 
-@blueprint.get("/switch-to-public")
+@blueprint.post("/switch-to-public")
 @login_admin_required
-async def get_switch_to_public():
+async def post_switch_to_public():
     current_user_id = current_user.auth_id
     public_user = await models.User.filter(username=PUBLIC_ACCOUNT_USERNAME).get().only("id")
 
@@ -39,9 +39,9 @@ async def get_switch_to_public():
     return redirect(url_for("portal.portal"))
 
 
-@blueprint.get("/switch-from-public")
+@blueprint.post("/switch-from-public")
 @login_standard_required
-async def get_switch_from_public():
+async def post_switch_from_public():
     if await current_user.is_public_user:
         prev_user_id = session.get("prev-user-id")
         if prev_user_id:
@@ -122,9 +122,9 @@ async def post_custom_css():
     return redirect(url_for(".get_system_settings"))
 
 
-@blueprint.get("/system-settings/custom-css/delete")
+@blueprint.post("/system-settings/custom-css/delete")
 @login_admin_required
-async def get_delete_custom_css():
+async def post_delete_custom_css():
     if await get_system_setting(SystemSettingKeys.DEMO_MODE, default=False):
         await flash("cannot delete custom css in demo mode", "error")
         return redirect(url_for(".get_system_settings"))
@@ -173,9 +173,9 @@ async def post_users_new():
     return redirect(url_for(".get_users"))
 
 
-@blueprint.get("/users/<int:user_id>/delete")
+@blueprint.post("/users/<int:user_id>/delete")
 @login_admin_required
-async def get_users_delete(user_id: int):
+async def post_users_delete(user_id: int):
     user = await models.User.get(id=user_id)
     current_user_id = int(current_user.auth_id)  # type: ignore
     if user.id == current_user_id:
@@ -194,9 +194,9 @@ async def get_users_delete(user_id: int):
     return redirect(url_for(".get_users"))
 
 
-@blueprint.get("/users/<int:user_id>/toggle-admin")
+@blueprint.post("/users/<int:user_id>/toggle-admin")
 @login_admin_required
-async def get_users_toggle_admin(user_id: int):
+async def post_users_toggle_admin(user_id: int):
     if user_id == current_user.auth_id:
         await flash("You cannot change role of yourself", "error")
         return redirect(url_for(".get_users"))

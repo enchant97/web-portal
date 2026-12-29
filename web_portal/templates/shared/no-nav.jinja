@@ -25,8 +25,11 @@
     {% if current_user.is_public_user %}
     <div class="public-user-warning panel">
         <p><strong>Currently logged into virtual public account.</strong></p>
-        <a href="{{ url_for('admin.get_switch_from_public') }}" class="icon-bnt">{{ macros.feather_img('user') }} Switch
-            Back</a>
+        <form action="{{ url_for('admin.post_switch_from_public') }}" method="post">
+            <button class="icon-bnt" type="submit">
+                {{ macros.feather_img('user') }} Switch Back
+            </button>
+        </form>
     </div>
     {% endif %}
     <header>

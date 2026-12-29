@@ -35,11 +35,11 @@
                     />
                 </a></td>
                 <td class="bnt-group">
-                    <a
-                        class="icon-bnt"
-                        href="{{ url_for(".get_delete_background_image", image_uid=image_uid) }}"
-                        title="Delete"
-                    >{{ macros.feather_img('x') }}</a>
+                    <form action="{{ url_for('.post_delete_background_image', image_uid=image_uid) }}" method="post">
+                      <button class="icon-bnt" type="submit" title="Delete">
+                        {{ macros.feather_img('x') }}
+                      </button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

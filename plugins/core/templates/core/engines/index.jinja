@@ -26,8 +26,9 @@
                 <td class="bnt-group">
                     <a class="icon-bnt" href="{{ url_for('.get_engines_edit', engine_id=engine.id) }}" title="Edit">{{
                         macros.feather_img('settings') }}</a>
-                    <a class="icon-bnt" href="{{ url_for('.get_engines_delete', engine_id=engine.id) }}"
-                        title="Delete">{{ macros.feather_img('x') }}</a>
+                    <form action="{{ url_for('.post_engines_delete', engine_id=engine.id) }}" method="post">
+                      <button class="icon-bnt" type="submit" title="Delete">{{ macros.feather_img('x') }}</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

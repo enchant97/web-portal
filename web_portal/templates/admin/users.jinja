@@ -40,12 +40,12 @@
                 <td class="bnt-group">
                     {% if user.username != config.PUBLIC_ACCOUNT_USERNAME and user.id != current_user.auth_id %}
                     {% if user.is_admin %}
-                    <a class="bnt" href="{{ url_for('.get_users_toggle_admin', user_id=user.id) }}">Remove Admin</a>
+                    <form method="post" action="{{ url_for('.post_users_toggle_admin', user_id=user.id) }}"><button class="bnt" type="submit">Remove Admin</button></form>
                     {% else %}
-                    <a class="bnt" href="{{ url_for('.get_users_toggle_admin', user_id=user.id) }}">Make Admin</a>
+                    <form method="post" action="{{ url_for('.post_users_toggle_admin', user_id=user.id) }}"><button class="bnt" type="submit">Make Admin</button></form>
                     {% endif %}
-                    <a class="icon-bnt" href="{{ url_for('.get_users_delete', user_id=user.id) }}" title="Delete">{{
-                        macros.feather_img('x') }}</a>
+                    <form method="post" action="{{ url_for('.post_users_delete', user_id=user.id) }}"><button class="icon-bnt" type="submit" title="Delete">{{
+                        macros.feather_img('x') }}</button></form>
                     {% endif %}
                 </td>
             </tr>

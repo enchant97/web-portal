@@ -43,8 +43,9 @@
             <tr>
                 <td>{{ plugin.internal_name }}</td>
                 <td class="bnt-group">
-                    <a class="bnt"
-                        href="{{ url_for('.get_delete_plugin_data', plugin_name=plugin.internal_name) }}">Delete</a>
+                    <form action="{{ url_for('.post_delete_plugin_data', plugin_name=plugin.internal_name) }}" method="post">
+                      <button class="bnt" type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
             {% endfor %}

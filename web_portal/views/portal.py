@@ -144,9 +144,9 @@ async def get_plugins_index():
     )
 
 
-@blueprint.get("/admin/plugins/delete-unloaded/<plugin_name>")
+@blueprint.post("/admin/plugins/delete-unloaded/<plugin_name>")
 @login_admin_required
-async def get_delete_plugin_data(plugin_name: str):
+async def post_delete_plugin_data(plugin_name: str):
     loaded_plugins = PluginHandler.get_loaded_plugin_names()
 
     if plugin_name in loaded_plugins:

@@ -171,9 +171,9 @@ async def post_engines_edit(engine_id: int):
     return redirect(url_for(".get_engines_index"))
 
 
-@blueprint.get("/engines/<int:engine_id>/delete")
+@blueprint.post("/engines/<int:engine_id>/delete")
 @login_admin_required
-async def get_engines_delete(engine_id: int):
+async def post_engines_delete(engine_id: int):
     await models.SearchEngine.filter(id=engine_id).delete()
     await flash("deleted engine", "ok")
 
@@ -211,9 +211,9 @@ async def get_link_edit(link_id: int):
     )
 
 
-@blueprint.get("/links/<int:link_id>/delete")
+@blueprint.post("/links/<int:link_id>/delete")
 @login_admin_required
-async def get_link_delete(link_id: int):
+async def post_link_delete(link_id: int):
     await models.Link.filter(id=link_id).delete()
     await flash("deleted link", "ok")
 

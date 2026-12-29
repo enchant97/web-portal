@@ -33,7 +33,9 @@
         <button type="submit" data-testid="submit_orst">Upload</button>
     </form>
     {% if has_custom_css %}
-    <a class="bnt" href="{{ url_for('.get_delete_custom_css') }}" data-testid="delete_vwdo">Delete Existing</a>
+    <form action="{{ url_for('.post_delete_custom_css') }}" method="post">
+        <button class="bnt" type="submit" data-testid="delete_vwdo">Delete Existing</button>
+    </form>
     {% endif %}
 </section>
 

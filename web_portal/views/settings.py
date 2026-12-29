@@ -181,9 +181,9 @@ async def post_edit_dashboard_widget(widget_id: int):
     return redirect(url_for(".get_edit_dashboard_widget", widget_id=widget_id))
 
 
-@blueprint.get("/dashboard/widget/<int:widget_id>/shift-left")
+@blueprint.post("/dashboard/widget/<int:widget_id>/shift-left")
 @login_standard_required
-async def get_widget_shift_left(widget_id: int):
+async def post_widget_shift_left(widget_id: int):
     dashboard = (
         await models.Dashboard.filter(owner_id=current_user.auth_id)
         .prefetch_related("widgets")
@@ -194,9 +194,9 @@ async def get_widget_shift_left(widget_id: int):
     return redirect(url_for(".get_edit_dashboard"))
 
 
-@blueprint.get("/dashboard/widget/<int:widget_id>/shift-right")
+@blueprint.post("/dashboard/widget/<int:widget_id>/shift-right")
 @login_standard_required
-async def get_widget_shift_right(widget_id: int):
+async def post_widget_shift_right(widget_id: int):
     dashboard = (
         await models.Dashboard.filter(owner_id=current_user.auth_id)
         .prefetch_related("widgets")
@@ -207,9 +207,9 @@ async def get_widget_shift_right(widget_id: int):
     return redirect(url_for(".get_edit_dashboard"))
 
 
-@blueprint.get("/dashboard/widget/<int:widget_id>/delete")
+@blueprint.post("/dashboard/widget/<int:widget_id>/delete")
 @login_standard_required
-async def get_delete_widget(widget_id: int):
+async def post_delete_widget(widget_id: int):
     dashboard = await models.Dashboard.filter(owner_id=current_user.auth_id).get()
 
     await dashboard.pop_widget_by_id(widget_id)
@@ -258,9 +258,9 @@ async def post_add_background_image():
     return redirect(url_for(".get_set_background_image"))
 
 
-@blueprint.get("/dashboard/background-image/<uuid:image_uid>/delete")
+@blueprint.post("/dashboard/background-image/<uuid:image_uid>/delete")
 @login_standard_required
-async def get_delete_background_image(image_uid: UUID):
+async def post_delete_background_image(image_uid: UUID):
     dashboard = (
         await models.Dashboard.filter(owner_id=current_user.auth_id).get_or_none().only("id")
     )
@@ -268,9 +268,9 @@ async def get_delete_background_image(image_uid: UUID):
     return redirect(url_for(".get_set_background_image"))
 
 
-@blueprint.get("/dashboard/restore-defaults")
+@blueprint.post("/dashboard/restore-defaults")
 @login_standard_required
-async def get_restore_defaults():
+async def post_restore_defaults():
     await models.Dashboard.filter(owner_id=current_user.auth_id).delete()
     await flash("Reset dashboard for account", "ok")
     return redirect(url_for(".get_index"))
