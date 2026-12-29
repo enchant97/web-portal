@@ -369,10 +369,10 @@ async def post_widget_add_link(widget_id: int):
         await flash(f"added new link '{link.name}' to widget '{widget_details.human_name}'", "ok")
 
 
-@blueprint.get("/widget/links/<int:widget_id>/<int:link_index>/delete")
+@blueprint.post("/widget/links/<int:widget_id>/<int:link_index>/delete")
 @login_standard_required
 @redirect_using_back_to
-async def get_widget_remove_link(widget_id: int, link_index: int):
+async def post_widget_remove_link(widget_id: int, link_index: int):
     if str(await get_widget_owner_id(widget_id)) != current_user.auth_id:
         abort(401)
 
