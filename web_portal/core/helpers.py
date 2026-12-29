@@ -9,6 +9,7 @@ if TYPE_CHECKING:
 
 from functools import wraps
 from typing import Any
+from urllib.parse import urlparse
 
 from quart import Response, current_app, redirect, request, url_for
 
@@ -62,6 +63,29 @@ async def remove_system_setting(key: str, /):
     current_app.config.pop(key, None)
 
 
+def is_safe_back_to(target: str | None) -> bool:
+    """
+    Whether a back_to target is safe to redirect to.
+
+    Only same-site, absolute paths are allowed (e.g. "/dashboard"). Absolute URLs,
+    scheme-relative URLs ("//evil.test", "/\\evil.test") and anything carrying a
+    scheme or host are rejected, to prevent an open redirect to an attacker site.
+
+        :param target: The candidate back_to value
+        :return: True if the value is a safe same-site path
+    """
+    if not target:
+        return False
+    # Some browsers treat a backslash as a forward slash, so reject them outright.
+    if "\\" in target:
+        return False
+    parsed = urlparse(target)
+    if parsed.scheme or parsed.netloc:
+        return False
+    # Must be an absolute path on this site, and not scheme-relative ("//host").
+    return target.startswith("/") and not target.startswith("//")
+
+
 def redirect_using_back_to(func: Callable) -> Callable:
     """
     Used to decorate a Quart response,
@@ -74,8 +98,9 @@ def redirect_using_back_to(func: Callable) -> Callable:
         if response is not None:
             # allow the function to overide wrapper
             return response
-        # redirect from request args
-        if (back_to_url := request.args.get("back_to")) is not None:
+        # redirect from request args, but only to a safe same-site path
+        back_to_url = request.args.get("back_to")
+        if is_safe_back_to(back_to_url):
             return redirect(back_to_url)
         # failover if nothing else applies
         return redirect(url_for("portal.portal"))
